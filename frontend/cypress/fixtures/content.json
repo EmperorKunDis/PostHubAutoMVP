@@ -1,0 +1,93 @@
+{
+  "topic1": {
+    "id": "t1",
+    "companyId": "c1",
+    "personaId": "p1",
+    "title": "AI v moderním marketingu",
+    "description": "Jak využít AI pro zvýšení engagement a konverzí",
+    "month": "2024-01",
+    "status": "pending_approval",
+    "createdAt": "2024-01-01T00:00:00Z",
+    "updatedAt": "2024-01-01T00:00:00Z"
+  },
+  "topic2": {
+    "id": "t2",
+    "companyId": "c1",
+    "personaId": "p2",
+    "title": "Trendy sociálních sítí 2024",
+    "description": "Přehled nejnovějších trendů na sociálních sítích",
+    "month": "2024-01",
+    "status": "approved",
+    "createdAt": "2024-01-02T00:00:00Z",
+    "updatedAt": "2024-01-02T00:00:00Z"
+  },
+  "blogPost1": {
+    "id": "b1",
+    "companyId": "c1",
+    "topicId": "t1",
+    "personaId": "p1",
+    "title": "Kompletní průvodce AI marketingem",
+    "content": "<h1>AI Marketing</h1><p>Umělá inteligence revolucionizuje způsob, jakým firmy komunikují se svými zákazníky...</p>",
+    "excerpt": "Naučte se využít AI pro efektivnější marketing",
+    "status": "pending_approval",
+    "wordCount": 1500,
+    "createdAt": "2024-01-05T00:00:00Z",
+    "updatedAt": "2024-01-05T00:00:00Z"
+  },
+  "socialPost1": {
+    "id": "s1",
+    "companyId": "c1",
+    "blogPostId": "b1",
+    "personaId": "p1",
+    "platform": "facebook",
+    "content": "🚀 Nový článek o AI marketingu! Přečtěte si, jak umělá inteligence mění pravidla hry...",
+    "hashtags": ["#marketing", "#AI", "#business"],
+    "status": "pending_approval",
+    "scheduledAt": "2024-01-15T10:00:00Z",
+    "createdAt": "2024-01-06T00:00:00Z",
+    "updatedAt": "2024-01-06T00:00:00Z"
+  },
+  "socialPost2": {
+    "id": "s2",
+    "companyId": "c1",
+    "blogPostId": "b1",
+    "personaId": "p1",
+    "platform": "instagram",
+    "content": "✨ AI mění marketing! Zjistěte jak využít nejnovější technologie pro váš brand 💡",
+    "hashtags": ["#marketing", "#AI", "#digitalmarketing"],
+    "status": "pending_approval",
+    "scheduledAt": "2024-01-15T12:00:00Z",
+    "imageUrl": "https://example.com/ai-marketing.jpg",
+    "createdAt": "2024-01-06T00:00:00Z",
+    "updatedAt": "2024-01-06T00:00:00Z"
+  },
+  "socialPost3": {
+    "id": "s3",
+    "companyId": "c1",
+    "blogPostId": "b1",
+    "personaId": "p1",
+    "platform": "linkedin",
+    "content": "Profesionální pohled na AI v marketingu: Jak firmy využívají umělou inteligenci pro lepší výsledky?",
+    "hashtags": ["#marketing", "#AI", "#linkedin", "#business"],
+    "status": "scheduled",
+    "scheduledAt": "2024-01-15T14:00:00Z",
+    "createdAt": "2024-01-06T00:00:00Z",
+    "updatedAt": "2024-01-06T00:00:00Z"
+  },
+  "calendarEvent1": {
+    "id": "e1",
+    "date": "2024-01-15",
+    "type": "social_post",
+    "title": "Facebook Post - AI Marketing",
+    "platform": "facebook",
+    "status": "scheduled"
+  },
+  "calendarEvent2": {
+    "id": "e2",
+    "date": "2024-01-15",
+    "type": "social_post",
+    "title": "Instagram Post - AI Marketing",
+    "platform": "instagram",
+    "status": "pending_approval"
+  }
+}

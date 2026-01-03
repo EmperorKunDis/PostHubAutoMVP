@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Welcome to PostHub</title>
+    <style>
+        body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; line-height: 1.6; color: #333; max-width: 600px; margin: 0 auto; padding: 20px; }
+        .header { background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); color: white; padding: 30px; text-align: center; border-radius: 8px 8px 0 0; }
+        .content { background: #f9fafb; padding: 30px; border: 1px solid #e5e7eb; border-top: none; border-radius: 0 0 8px 8px; }
+        .welcome { font-size: 24px; text-align: center; margin: 20px 0; }
+        .steps { background: white; border: 1px solid #e5e7eb; border-radius: 6px; padding: 20px; margin: 20px 0; }
+        .step { display: flex; margin: 15px 0; }
+        .step-number { background: #667eea; color: white; width: 30px; height: 30px; border-radius: 50%; display: flex; align-items: center; justify-content: center; margin-right: 15px; flex-shrink: 0; }
+        .button { display: inline-block; background: #667eea; color: white; padding: 12px 24px; text-decoration: none; border-radius: 6px; margin-top: 20px; }
+        .footer { text-align: center; padding: 20px; color: #6b7280; font-size: 14px; }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <h1>Welcome to PostHub!</h1>
+    </div>
+    <div class="content">
+        <p class="welcome">Hi {{ user_name }}!</p>
+
+        <p>We're excited to have you on board. PostHub helps you create amazing content with AI-powered personas.</p>
+
+        <div class="steps">
+            <p><strong>Get started in 3 easy steps:</strong></p>
+
+            <div class="step">
+                <div class="step-number">1</div>
+                <div>
+                    <strong>Add your company</strong>
+                    <p>Enter your company details and we'll analyze your brand DNA.</p>
+                </div>
+            </div>
+
+            <div class="step">
+                <div class="step-number">2</div>
+                <div>
+                    <strong>Generate personas</strong>
+                    <p>Create AI-powered writing personas tailored to your brand.</p>
+                </div>
+            </div>
+
+            <div class="step">
+                <div class="step-number">3</div>
+                <div>
+                    <strong>Start creating content</strong>
+                    <p>Generate blog posts and social media content in your brand voice.</p>
+                </div>
+            </div>
+        </div>
+
+        <p style="text-align: center;">
+            <a href="{{ getting_started_url }}" class="button">Get Started</a>
+        </p>
+
+        <p>Need help? Reply to this email and our team will assist you.</p>
+    </div>
+    <div class="footer">
+        <p>&copy; PostHub. All rights reserved.</p>
+    </div>
+</body>
+</html>

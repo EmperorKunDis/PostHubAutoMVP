@@ -1,0 +1,19 @@
+Your Trial Ends in {{ trial_end_days }} Days - PostHub
+
+Hi {{ user_name }},
+
+Your free trial for {{ organization_name }} is ending in {{ trial_end_days }} days. Don't lose access to your content and AI-powered features!
+
+Keep enjoying:
+- AI-powered content generation
+- Persona-based writing
+- Social media post transformation
+- Content calendar management
+
+Upgrade now:
+{{ upgrade_url }}
+
+Questions? Reply to this email and we'll help you find the perfect plan.
+
+--
+PostHub

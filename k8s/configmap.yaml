@@ -1,0 +1,22 @@
+# =============================================================================
+# PostHub ConfigMap - Non-sensitive configuration
+# =============================================================================
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: posthub-config
+  namespace: posthub
+  labels:
+    app: posthub
+data:
+  DJANGO_SETTINGS_MODULE: "config.settings.production"
+  ALLOWED_HOSTS: "posthub.work,www.posthub.work,api"
+  CORS_ALLOWED_ORIGINS: "https://posthub.work,https://www.posthub.work"
+  REDIS_URL: "redis://redis:6379/0"
+  REDIS_CACHE_URL: "redis://redis:6379/1"
+  CELERY_BROKER_URL: "redis://redis:6379/2"
+  CELERY_RESULT_BACKEND: "redis://redis:6379/3"
+  # Logging
+  LOG_LEVEL: "INFO"
+  # Frontend
+  FRONTEND_URL: "https://posthub.work"

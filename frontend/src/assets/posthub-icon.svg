@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64">
+  <defs>
+    <!-- Brand Gradient -->
+    <linearGradient id="gradientBrand" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#8b5cf6"/>
+      <stop offset="35%" style="stop-color:#3b82f6"/>
+      <stop offset="65%" style="stop-color:#06b6d4"/>
+      <stop offset="100%" style="stop-color:#10b981"/>
+    </linearGradient>
+    
+    <!-- Hub Gradient -->
+    <linearGradient id="gradientHub" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#3b82f6"/>
+      <stop offset="100%" style="stop-color:#2563eb"/>
+    </linearGradient>
+    
+    <style>
+      @import url('https://fonts.googleapis.com/css2?family=Manrope:wght@700&amp;display=swap');
+      
+      .icon-text {
+        font-family: 'Manrope', sans-serif;
+        font-weight: 700;
+        font-size: 26px;
+        letter-spacing: -0.02em;
+      }
+    </style>
+  </defs>
+  
+  <!-- Gradient Ring Border -->
+  <rect x="0" y="0" width="64" height="64" rx="12" ry="12" fill="url(#gradientBrand)"/>
+  <rect x="2.5" y="2.5" width="59" height="59" rx="9.5" ry="9.5" fill="#0f172a"/>
+  
+  <!-- P písmeno -->
+  <text x="12" y="41" class="icon-text" fill="white">P</text>
+  
+  <!-- H písmeno v boxu -->
+  <rect x="30" y="19" width="24" height="25" rx="5" ry="5" fill="url(#gradientHub)"/>
+  <text x="33" y="41" class="icon-text" fill="white">H</text>
+</svg>

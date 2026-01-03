@@ -1,0 +1,256 @@
+# =============================================================================
+# PostHub Production Docker Compose
+# For production deployment with optimized containers
+# =============================================================================
+
+services:
+  # =========================================================================
+  # PostgreSQL Database (Production)
+  # =========================================================================
+  postgres:
+    image: pgvector/pgvector:pg16
+    container_name: posthub_postgres_prod
+    restart: always
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
+      POSTGRES_DB: ${POSTGRES_DB}
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    ports:
+      - "127.0.0.1:5432:5432"  # Only accessible via SSH tunnel
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER} -d ${POSTGRES_DB}"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+    networks:
+      - posthub_network
+    deploy:
+      resources:
+        limits:
+          memory: 1G
+          cpus: '1'
+
+  # =========================================================================
+  # Redis Cache & Message Broker (Production)
+  # =========================================================================
+  redis:
+    image: redis:7-alpine
+    container_name: posthub_redis_prod
+    restart: always
+    command: redis-server --appendonly yes --maxmemory 256mb --maxmemory-policy allkeys-lru
+    volumes:
+      - redis_data:/data
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+    networks:
+      - posthub_network
+    deploy:
+      resources:
+        limits:
+          memory: 512M
+          cpus: '0.5'
+
+  # =========================================================================
+  # Django API (Production)
+  # =========================================================================
+  api:
+    image: ghcr.io/emperorkundis/posthubveriv/api:latest
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+      target: production
+    container_name: posthub_api_prod
+    restart: always
+    env_file:
+      - .env.production
+    environment:
+      - DJANGO_SETTINGS_MODULE=config.settings.production
+    depends_on:
+      postgres:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+    networks:
+      - posthub_network
+    ports:
+      - "127.0.0.1:8000:8000"
+    deploy:
+#      replicas: 2
+      resources:
+        limits:
+          memory: 512M
+          cpus: '0.5'
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:8000/healthz/"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 30s
+
+  # =========================================================================
+  # Celery Worker - Default Queue (Production)
+  # =========================================================================
+  celery-worker:
+    image: ghcr.io/emperorkundis/posthubveriv/api:latest
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+      target: production
+    container_name: posthub_celery_worker_prod
+    restart: always
+    command: celery -A config worker -l INFO -Q default,quick,scheduled --concurrency=4
+    env_file:
+      - .env.production
+    environment:
+      - DJANGO_SETTINGS_MODULE=config.settings.production
+    depends_on:
+      - api
+      - redis
+    networks:
+      - posthub_network
+    deploy:
+      resources:
+        limits:
+          memory: 512M
+          cpus: '0.5'
+
+  # =========================================================================
+  # Celery Worker - AI Jobs Queue (Production)
+  # =========================================================================
+  celery-worker-ai:
+    image: ghcr.io/emperorkundis/posthubveriv/api:latest
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+      target: production
+    container_name: posthub_celery_worker_ai_prod
+    restart: always
+    command: celery -A config worker -l INFO -Q ai_jobs,ai_priority --concurrency=2
+    env_file:
+      - .env.production
+    environment:
+      - DJANGO_SETTINGS_MODULE=config.settings.production
+    depends_on:
+      - api
+      - redis
+    networks:
+      - posthub_network
+    deploy:
+      resources:
+        limits:
+          memory: 1G
+          cpus: '1'
+
+  # =========================================================================
+  # Celery Beat Scheduler (Production)
+  # =========================================================================
+  celery-beat:
+    image: ghcr.io/emperorkundis/posthubveriv/api:latest
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+      target: production
+    container_name: posthub_celery_beat_prod
+    restart: always
+    command: celery -A config beat -l INFO --scheduler django_celery_beat.schedulers:DatabaseScheduler
+    env_file:
+      - .env.production
+    environment:
+      - DJANGO_SETTINGS_MODULE=config.settings.production
+    depends_on:
+      - api
+      - redis
+    networks:
+      - posthub_network
+    deploy:
+      resources:
+        limits:
+          memory: 256M
+          cpus: '0.25'
+
+  # =========================================================================
+  # Angular Frontend (Production)
+  # =========================================================================
+  frontend:
+    image: ghcr.io/emperorkundis/posthubveriv/frontend:latest
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile
+      target: production
+    container_name: posthub_frontend_prod
+    restart: always
+    environment:
+      - STRIPE_PUBLIC_KEY=${STRIPE_PUBLIC_KEY}
+      - SENTRY_DSN=${SENTRY_DSN:-}
+      - VERSION=${VERSION:-latest}
+    depends_on:
+      - api
+    networks:
+      - posthub_network
+    ports:
+      - "127.0.0.1:4200:80"
+    deploy:
+ #     replicas: 2
+      resources:
+        limits:
+          memory: 128M
+          cpus: '0.25'
+    healthcheck:
+      test: ["CMD", "wget", "--no-verbose", "--tries=1", "--spider", "http://127.0.0.1/health"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+
+  # =========================================================================
+  # Nginx Reverse Proxy / Load Balancer (Production)
+  # =========================================================================
+  nginx:
+    image: nginx:alpine
+    container_name: posthub_nginx_prod
+    restart: always
+    ports:
+      - "80:80"
+      - "443:443"
+    volumes:
+      - ./nginx/nginx.prod.conf:/etc/nginx/nginx.conf:ro
+      - ./nginx/ssl:/etc/nginx/ssl:ro
+      - ./certbot/conf:/etc/letsencrypt:ro
+      - ./certbot/www:/var/www/certbot:ro
+    depends_on:
+      - api
+      - frontend
+    networks:
+      - posthub_network
+    deploy:
+      resources:
+        limits:
+          memory: 128M
+          cpus: '0.25'
+
+  # =========================================================================
+  # Certbot for SSL certificates (Production)
+  # =========================================================================
+  certbot:
+    image: certbot/certbot
+    container_name: posthub_certbot
+    volumes:
+      - ./certbot/conf:/etc/letsencrypt
+      - ./certbot/www:/var/www/certbot
+    entrypoint: "/bin/sh -c 'trap exit TERM; while :; do certbot renew; sleep 12h & wait $${!}; done;'"
+    networks:
+      - posthub_network
+
+volumes:
+  postgres_data:
+    driver: local
+  redis_data:
+    driver: local
+
+networks:
+  posthub_network:
+    driver: bridge

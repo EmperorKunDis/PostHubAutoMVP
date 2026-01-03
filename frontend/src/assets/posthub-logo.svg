@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 280 100" width="280" height="100">
+  <defs>
+    <!-- Brand Gradient pro ring -->
+    <linearGradient id="gradientBrand" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#8b5cf6"/>
+      <stop offset="35%" style="stop-color:#3b82f6"/>
+      <stop offset="65%" style="stop-color:#06b6d4"/>
+      <stop offset="100%" style="stop-color:#10b981"/>
+    </linearGradient>
+    
+    <!-- Hub Gradient -->
+    <linearGradient id="gradientHub" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#3b82f6"/>
+      <stop offset="100%" style="stop-color:#2563eb"/>
+    </linearGradient>
+    
+    <!-- Manrope font import -->
+    <style>
+      @import url('https://fonts.googleapis.com/css2?family=Manrope:wght@700&amp;display=swap');
+      
+      .logo-text {
+        font-family: 'Manrope', sans-serif;
+        font-weight: 700;
+        font-size: 36px;
+        letter-spacing: -0.02em;
+      }
+    </style>
+  </defs>
+  
+  <!-- Pozadí (slate-900) -->
+  <rect x="3" y="3" width="274" height="94" rx="13" ry="13" fill="#0f172a"/>
+  
+  <!-- Gradient Ring Border -->
+  <rect x="0" y="0" width="280" height="100" rx="16" ry="16" fill="url(#gradientBrand)"/>
+  <rect x="3" y="3" width="274" height="94" rx="13" ry="13" fill="#0f172a"/>
+  
+  <!-- Logo Text: Post -->
+  <text x="42" y="62" class="logo-text" fill="white">Post</text>
+  
+  <!-- Hub Background Box -->
+  <rect x="130" y="22" width="90" height="54" rx="8" ry="8" fill="url(#gradientHub)"/>
+  
+  <!-- Logo Text: Hub -->
+  <text x="142" y="62" class="logo-text" fill="white">Hub</text>
+</svg>

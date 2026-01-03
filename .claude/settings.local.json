@@ -1,0 +1,146 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(docker-compose logs:*)",
+      "Bash(curl:*)",
+      "Bash(find:*)",
+      "Bash(npm run build:*)",
+      "Bash(npm install:*)",
+      "Bash(npx ng build:*)",
+      "Bash(timeout 30 npx ng serve:*)",
+      "Bash(npx ng lint:*)",
+      "Bash(cat:*)",
+      "Bash(npx eslint:*)",
+      "Bash(npm test:*)",
+      "Bash(flake8:*)",
+      "Bash(python -m flake8:*)",
+      "Bash(python3 -m flake8:*)",
+      "Bash(python3:*)",
+      "Bash(pip3 --version:*)",
+      "Bash(PYTHONPATH=/tmp/isort_pkg:$PYTHONPATH python3:*)",
+      "Bash(git add:*)",
+      "Bash(git commit:*)",
+      "Bash(git push)",
+      "Bash(grep:*)",
+      "Bash(timeout 30 python3:*)",
+      "Bash(black:*)",
+      "Bash(npm run test:coverage:*)",
+      "Bash(python -m pytest:*)",
+      "WebFetch(domain:docs.perplexity.ai)",
+      "WebFetch(domain:ai.google.dev)",
+      "Bash(docker-compose build:*)",
+      "Bash(docker-compose up:*)",
+      "Bash(docker compose:*)",
+      "Bash(docker-compose exec:*)",
+      "Bash(docker-compose:*)",
+      "WebFetch(domain:github.com)",
+      "Bash(xxd:*)",
+      "Bash(docker rm:*)",
+      "Bash(docker run:*)",
+      "Bash(ghcr.io/emperorkundis/posthubveriv/frontend:latest)",
+      "Bash(docker ps:*)",
+      "Bash(git stash:*)",
+      "Bash(isort:*)",
+      "Bash(docker system:*)",
+      "Bash(git push:*)",
+      "Bash(python manage.py makemigrations:*)",
+      "Bash(docker cp:*)",
+      "Bash(ls:*)",
+      "WebFetch(domain:posthub.work)",
+      "Bash(git remote add:*)"
+    ]
+  },
+  "sandbox": {
+    "enabled": true,
+    "autoAllowBashIfSandboxed": true
+  },
+  "agent": "antigravity",
+  "project": {
+    "name": "PostHub.work",
+    "type": "saas-platform",
+    "version": "0.1.0"
+  },
+  "context": {
+    "maxFiles": 50,
+    "priorityFiles": [
+      "ContextReal.md",
+      "VALIDATION_RULES.md",
+      "CHECKLIST.md"
+    ],
+    "excludePatterns": [
+      "node_modules/**",
+      "__pycache__/**",
+      ".git/**",
+      "*.pyc",
+      ".env",
+      "*.log",
+      "dist/**",
+      "build/**",
+      ".angular/**",
+      "coverage/**"
+    ]
+  },
+  "skills": {
+    "enabled": true,
+    "path": ".claude/skills",
+    "autoLoad": [
+      "posthub-business-model",
+      "django-services",
+      "celery-patterns",
+      "angular-signals",
+      "pytest-patterns",
+      "user-hierarchy"
+    ]
+  },
+  "commands": {
+    "path": ".claude/commands",
+    "prefix": "project"
+  },
+  "todos": {
+    "path": ".claude/todos",
+    "trackProgress": true
+  },
+  "coding": {
+    "style": {
+      "python": {
+        "formatter": "black",
+        "lineLength": 88,
+        "quotes": "single"
+      },
+      "typescript": {
+        "formatter": "prettier",
+        "semicolons": true,
+        "quotes": "single"
+      }
+    },
+    "conventions": {
+      "commits": "conventional",
+      "branches": "feature/{ticket}-{description}"
+    }
+  },
+  "safety": {
+    "requireTenantFilter": true,
+    "blockSyncAICalls": true,
+    "requireKeywordArgs": true,
+    "enforceServiceLayer": true,
+    "validateBusinessModel": true
+  },
+  "businessModel": {
+    "hierarchy": "Supervisor -> Organization -> Company -> Content",
+    "billing": "Organization",
+    "content": "Company",
+    "personaBelongsTo": "Company",
+    "maxCompaniesPerTier": {
+      "trial": 1,
+      "basic": 1,
+      "pro": 1,
+      "enterprise": 3
+    },
+    "maxPersonasPerTier": {
+      "trial": 2,
+      "basic": 2,
+      "pro": 4,
+      "enterprise": 6
+    }
+  }
+}

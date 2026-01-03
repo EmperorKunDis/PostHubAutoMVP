@@ -1,0 +1,27 @@
+# Development Dockerfile for PostHub Frontend (Angular)
+# Hot reload enabled for development
+
+FROM node:20-alpine
+
+# Set working directory
+WORKDIR /app
+
+# Install Angular CLI globally
+RUN npm install -g @angular/cli@17
+
+# Copy package files
+COPY package*.json ./
+
+# Install dependencies
+RUN npm ci
+
+# Copy the rest of the application
+COPY . .
+
+# Expose port for Angular dev server
+EXPOSE 4200
+
+# Start Angular development server with hot reload
+# --host 0.0.0.0 to make it accessible from Docker network
+# --poll 2000 for file watching in Docker volumes
+CMD ["ng", "serve", "--host", "0.0.0.0", "--poll", "2000", "--disable-host-check"]

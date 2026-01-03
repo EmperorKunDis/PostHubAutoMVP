@@ -1,0 +1,41 @@
+{
+  "company1": {
+    "id": "c1",
+    "organizationId": "org-1",
+    "name": "Test Company",
+    "slug": "test-company",
+    "status": "active",
+    "industry": "Technology",
+    "website": "https://testcompany.cz",
+    "personaCount": 3,
+    "pendingApprovals": 2,
+    "createdAt": "2024-01-01T00:00:00Z",
+    "updatedAt": "2024-01-01T00:00:00Z"
+  },
+  "company2": {
+    "id": "c2",
+    "organizationId": "org-1",
+    "name": "Second Company",
+    "slug": "second-company",
+    "status": "active",
+    "industry": "Finance",
+    "website": "https://secondcompany.cz",
+    "personaCount": 2,
+    "pendingApprovals": 0,
+    "createdAt": "2024-01-15T00:00:00Z",
+    "updatedAt": "2024-01-15T00:00:00Z"
+  },
+  "onboardingCompany": {
+    "id": "c3",
+    "organizationId": "org-1",
+    "name": "New Company",
+    "slug": "new-company",
+    "status": "onboarding",
+    "industry": "E-commerce",
+    "website": "https://newcompany.cz",
+    "personaCount": 0,
+    "pendingApprovals": 0,
+    "createdAt": "2024-01-20T00:00:00Z",
+    "updatedAt": "2024-01-20T00:00:00Z"
+  }
+}

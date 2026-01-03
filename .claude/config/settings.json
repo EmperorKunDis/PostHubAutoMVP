@@ -1,0 +1,119 @@
+{
+  "project": {
+    "name": "PostHub.work",
+    "type": "saas-platform",
+    "version": "0.1.0",
+    "status": "mvp-ready"
+  },
+  
+  "context": {
+    "maxFiles": 50,
+    "priorityFiles": [
+      "ContextReal.md",
+      "CLAUDE.md",
+      "InstructionsAndMaterials/AGENT_INSTRUCTION.md"
+    ],
+    "excludePatterns": [
+      "node_modules/**",
+      "__pycache__/**",
+      ".git/**",
+      "*.pyc",
+      ".env",
+      "*.log",
+      "dist/**",
+      "build/**",
+      ".angular/**",
+      "coverage/**"
+    ]
+  },
+  
+  "techStack": {
+    "backend": {
+      "python": "3.13+",
+      "django": "5.0+",
+      "drf": "3.15+",
+      "celery": "5.4+",
+      "postgresql": "16+",
+      "redis": "7+"
+    },
+    "frontend": {
+      "angular": "19+",
+      "ngrx-signals": "latest",
+      "tailwind": "3.x",
+      "jest": "29+",
+      "cypress": "13+"
+    },
+    "ai": {
+      "gemini": "gemini-1.5-pro",
+      "perplexity": "sonar-pro",
+      "geminiImage": "gemini-2.5-flash-image"
+    }
+  },
+  
+  "skills": {
+    "enabled": true,
+    "path": ".claude/skills",
+    "autoLoad": [
+      "posthub-business-model",
+      "django-services",
+      "celery-patterns",
+      "angular-signals",
+      "pytest-patterns",
+      "user-hierarchy"
+    ]
+  },
+  
+  "hooks": {
+    "preCommit": ".claude/hooks/pre-commit.md"
+  },
+  
+  "commands": {
+    "path": ".claude/commands",
+    "prefix": "project"
+  },
+  
+  "todos": {
+    "path": ".claude/todos",
+    "trackProgress": true
+  },
+  
+  "coding": {
+    "style": {
+      "python": {
+        "formatter": "black",
+        "lineLength": 88,
+        "quotes": "single",
+        "typeHints": "required"
+      },
+      "typescript": {
+        "formatter": "prettier",
+        "semicolons": true,
+        "quotes": "single",
+        "noAny": true
+      }
+    },
+    "conventions": {
+      "commits": "conventional",
+      "branches": "feature/{ticket}-{description}"
+    }
+  },
+  
+  "safety": {
+    "requireTenantFilter": true,
+    "blockSyncAICalls": true,
+    "requireKeywordArgs": true,
+    "enforceServiceLayer": true,
+    "validateBusinessModel": true,
+    "noLocalStorageTokens": true,
+    "noBypassSecurityTrustHtml": true,
+    "requireOnPush": true
+  },
+  
+  "businessModel": {
+    "hierarchy": "Supervisor -> Organization -> Company -> Content",
+    "billing": "Organization",
+    "content": "Company",
+    "personaBelongsTo": "Company",
+    "tiers": ["trial", "basic", "pro", "enterprise"]
+  }
+}

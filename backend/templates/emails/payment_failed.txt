@@ -1,0 +1,15 @@
+Payment Failed - PostHub
+
+Hi {{ user_name }},
+
+We were unable to process your payment for {{ organization_name }}.
+
+Your subscription may be suspended if payment is not received. Please update your payment method to continue using PostHub.
+
+Update your payment method here:
+{{ billing_url }}
+
+If you believe this is an error or need assistance, please contact our support team.
+
+--
+PostHub

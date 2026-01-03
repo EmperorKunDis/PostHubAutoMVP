@@ -1,0 +1,36 @@
+# =============================================================================
+# PostHub Backend - Development Requirements
+# Additional tools for local development
+# =============================================================================
+
+# Include base requirements
+-r base.txt
+
+# Testing
+pytest>=8.0,<9.0
+pytest-django>=4.7,<4.9
+pytest-cov>=4.1,<5.0
+pytest-asyncio>=0.23,<0.24
+factory-boy>=3.3,<3.4
+faker>=22.0,<23.0
+responses>=0.24,<0.26
+
+# Debugging & Development
+ipython>=8.20,<9.0
+django-debug-toolbar>=4.2,<4.4
+django-extensions>=3.2,<3.3
+
+# Code Quality
+black>=24.1,<25.0
+isort>=5.13,<5.14
+flake8>=7.0,<8.0
+mypy>=1.8,<2.0
+django-stubs>=4.2,<5.0
+djangorestframework-stubs>=3.14,<4.0
+
+# Pre-commit hooks
+pre-commit>=3.6,<4.0
+
+# Documentation
+mkdocs>=1.5,<1.6
+mkdocs-material>=9.5,<10.0

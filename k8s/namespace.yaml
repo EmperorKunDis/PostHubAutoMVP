@@ -1,0 +1,10 @@
+# =============================================================================
+# PostHub Kubernetes Namespace
+# =============================================================================
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: posthub
+  labels:
+    app: posthub
+    environment: production

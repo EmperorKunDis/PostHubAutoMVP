@@ -1,0 +1,18 @@
+Subscription Canceled - PostHub
+
+Hi {{ user_name }},
+
+We're sorry to see you go. Your PostHub subscription for {{ organization_name }} has been canceled.
+
+What happens now?
+- Your existing content will remain accessible in read-only mode
+- AI generation features will be disabled
+- You can resubscribe at any time to restore full access
+
+We'd love to have you back. If you have any feedback about how we can improve, please reply to this email.
+
+Resubscribe here:
+{{ resubscribe_url }}
+
+--
+PostHub

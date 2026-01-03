@@ -1,0 +1,24 @@
+Welcome to PostHub!
+
+Hi {{ user_name }},
+
+We're excited to have you on board. PostHub helps you create amazing content with AI-powered personas.
+
+Get started in 3 easy steps:
+
+1. Add your company
+   Enter your company details and we'll analyze your brand DNA.
+
+2. Generate personas
+   Create AI-powered writing personas tailored to your brand.
+
+3. Start creating content
+   Generate blog posts and social media content in your brand voice.
+
+Get started here:
+{{ getting_started_url }}
+
+Need help? Reply to this email and our team will assist you.
+
+--
+PostHub

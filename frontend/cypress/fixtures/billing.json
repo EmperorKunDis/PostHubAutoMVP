@@ -1,0 +1,100 @@
+{
+  "subscriptionActive": {
+    "id": "sub-1",
+    "planId": "pro",
+    "status": "active",
+    "currentPeriodStart": "2024-01-01T00:00:00Z",
+    "currentPeriodEnd": "2024-02-01T00:00:00Z",
+    "cancelAtPeriodEnd": false
+  },
+  "subscriptionTrial": {
+    "id": "sub-2",
+    "planId": "trial",
+    "status": "trialing",
+    "currentPeriodStart": "2024-01-15T00:00:00Z",
+    "currentPeriodEnd": "2024-01-29T00:00:00Z",
+    "cancelAtPeriodEnd": false,
+    "trialEnd": "2024-01-29T00:00:00Z"
+  },
+  "subscriptionCanceled": {
+    "id": "sub-3",
+    "planId": "basic",
+    "status": "active",
+    "currentPeriodStart": "2024-01-01T00:00:00Z",
+    "currentPeriodEnd": "2024-02-01T00:00:00Z",
+    "cancelAtPeriodEnd": true
+  },
+  "usageStats": {
+    "companies": {
+      "used": 2,
+      "limit": 3
+    },
+    "personas": {
+      "used": 8,
+      "limit": 12
+    },
+    "posts": {
+      "used": 45,
+      "limit": 50
+    }
+  },
+  "invoice1": {
+    "id": "inv-1",
+    "number": "INV-2024-001",
+    "amount": 2490,
+    "currency": "CZK",
+    "status": "paid",
+    "paidAt": "2024-01-01T00:00:00Z",
+    "pdfUrl": "https://stripe.com/invoices/inv-1.pdf",
+    "createdAt": "2024-01-01T00:00:00Z"
+  },
+  "paymentMethod": {
+    "id": "pm-1",
+    "type": "card",
+    "card": {
+      "brand": "visa",
+      "last4": "4242",
+      "expMonth": 12,
+      "expYear": 2025
+    },
+    "isDefault": true
+  },
+  "tiers": {
+    "trial": {
+      "id": "trial",
+      "name": "Trial",
+      "price": 0,
+      "maxCompanies": 1,
+      "maxPersonas": 2,
+      "maxPosts": 8,
+      "features": ["1 firma", "2 persony", "8 příspěvků"]
+    },
+    "basic": {
+      "id": "basic",
+      "name": "Basic",
+      "price": 990,
+      "maxCompanies": 1,
+      "maxPersonas": 3,
+      "maxPosts": 20,
+      "features": ["1 firma", "3 persony", "20 příspěvků", "3 platformy"]
+    },
+    "pro": {
+      "id": "pro",
+      "name": "Pro",
+      "price": 2490,
+      "maxCompanies": 2,
+      "maxPersonas": 6,
+      "maxPosts": 50,
+      "features": ["2 firmy", "6 person", "50 příspěvků", "6 platforem", "Obrázky"]
+    },
+    "ultimate": {
+      "id": "ultimate",
+      "name": "Ultimate",
+      "price": 7490,
+      "maxCompanies": 3,
+      "maxPersonas": 12,
+      "maxPosts": -1,
+      "features": ["3 firmy", "12 person", "Neomezené příspěvky", "Všechny platformy", "Obrázky", "Video"]
+    }
+  }
+}

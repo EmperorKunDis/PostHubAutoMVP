@@ -1,0 +1,68 @@
+{
+  "persona1": {
+    "id": "p1",
+    "companyId": "c1",
+    "name": "Marketing Maven",
+    "role": "Marketing Director",
+    "archetype": "sage",
+    "mbti": "ENTJ",
+    "bio": "Experienced marketing professional with 15+ years in digital marketing",
+    "writingStyle": {
+      "tone": "professional",
+      "vocabulary": "business",
+      "sentenceLength": "medium"
+    },
+    "visualStyle": {
+      "colorPalette": ["#3B82F6", "#6366F1"],
+      "imageStyle": "modern"
+    },
+    "isActive": true,
+    "isSelected": true,
+    "createdAt": "2024-01-01T00:00:00Z",
+    "updatedAt": "2024-01-01T00:00:00Z"
+  },
+  "persona2": {
+    "id": "p2",
+    "companyId": "c1",
+    "name": "Tech Guru",
+    "role": "CTO",
+    "archetype": "creator",
+    "mbti": "INTJ",
+    "bio": "Technology leader passionate about innovation",
+    "writingStyle": {
+      "tone": "technical",
+      "vocabulary": "technical",
+      "sentenceLength": "long"
+    },
+    "visualStyle": {
+      "colorPalette": ["#10B981", "#059669"],
+      "imageStyle": "minimal"
+    },
+    "isActive": true,
+    "isSelected": true,
+    "createdAt": "2024-01-01T00:00:00Z",
+    "updatedAt": "2024-01-01T00:00:00Z"
+  },
+  "persona3": {
+    "id": "p3",
+    "companyId": "c1",
+    "name": "Creative Spirit",
+    "role": "Creative Director",
+    "archetype": "artist",
+    "mbti": "ENFP",
+    "bio": "Creative visionary bringing brands to life",
+    "writingStyle": {
+      "tone": "casual",
+      "vocabulary": "creative",
+      "sentenceLength": "varied"
+    },
+    "visualStyle": {
+      "colorPalette": ["#F59E0B", "#EF4444"],
+      "imageStyle": "bold"
+    },
+    "isActive": true,
+    "isSelected": false,
+    "createdAt": "2024-01-01T00:00:00Z",
+    "updatedAt": "2024-01-01T00:00:00Z"
+  }
+}

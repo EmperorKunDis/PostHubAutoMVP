@@ -1,0 +1,247 @@
+// ═══════════════════════════════════════════════════════════════
+// POSTHUB DESIGN TOKENS
+// Core design variables for the PostHub design system
+// ═══════════════════════════════════════════════════════════════
+
+// ─────────────────────────────────────────────────────────────────
+// BRAND COLORS
+// ─────────────────────────────────────────────────────────────────
+
+$ph-violet: #8b5cf6;
+$ph-blue: #3b82f6;
+$ph-cyan: #06b6d4;
+$ph-green: #10b981;
+$ph-pink: #ec4899;
+$ph-orange: #f97316;
+
+// Extended Brand Palette
+$ph-violet-light: #a78bfa;
+$ph-violet-dark: #7c3aed;
+$ph-blue-light: #60a5fa;
+$ph-blue-dark: #2563eb;
+$ph-cyan-light: #22d3ee;
+$ph-cyan-dark: #0891b2;
+$ph-green-light: #34d399;
+$ph-green-dark: #059669;
+
+// ─────────────────────────────────────────────────────────────────
+// SEMANTIC COLORS
+// ─────────────────────────────────────────────────────────────────
+
+$ph-success: #10b981;
+$ph-warning: #f59e0b;
+$ph-danger: #ef4444;
+$ph-info: #3b82f6;
+
+// ─────────────────────────────────────────────────────────────────
+// NEUTRAL COLORS (Slate scale)
+// ─────────────────────────────────────────────────────────────────
+
+$ph-slate-50: #f8fafc;
+$ph-slate-100: #f1f5f9;
+$ph-slate-200: #e2e8f0;
+$ph-slate-300: #cbd5e1;
+$ph-slate-400: #94a3b8;
+$ph-slate-500: #64748b;
+$ph-slate-600: #475569;
+$ph-slate-700: #334155;
+$ph-slate-800: #1e293b;
+$ph-slate-850: #151e32;
+$ph-slate-900: #0f172a;
+$ph-slate-950: #020617;
+
+// ─────────────────────────────────────────────────────────────────
+// TYPOGRAPHY
+// ─────────────────────────────────────────────────────────────────
+
+// Font Families
+$ph-font-primary: 'Manrope', -apple-system, BlinkMacSystemFont, sans-serif;
+$ph-font-display: 'Klatno', 'Manrope', sans-serif;
+$ph-font-body: 'Inter', 'Manrope', sans-serif;
+$ph-font-mono: 'IBM Plex Mono', 'Fira Code', monospace;
+$ph-font-serif: 'Instrument Serif', Georgia, serif;
+
+// Font Sizes
+$ph-text-xs: 0.75rem;    // 12px
+$ph-text-sm: 0.875rem;   // 14px
+$ph-text-base: 1rem;     // 16px
+$ph-text-lg: 1.125rem;   // 18px
+$ph-text-xl: 1.25rem;    // 20px
+$ph-text-2xl: 1.5rem;    // 24px
+$ph-text-3xl: 1.875rem;  // 30px
+$ph-text-4xl: 2.25rem;   // 36px
+$ph-text-5xl: 3rem;      // 48px
+$ph-text-6xl: 3.75rem;   // 60px
+
+// Font Weights
+$ph-font-normal: 400;
+$ph-font-medium: 500;
+$ph-font-semibold: 600;
+$ph-font-bold: 700;
+$ph-font-extrabold: 800;
+
+// Line Heights
+$ph-leading-none: 1;
+$ph-leading-tight: 1.25;
+$ph-leading-snug: 1.375;
+$ph-leading-normal: 1.5;
+$ph-leading-relaxed: 1.625;
+$ph-leading-loose: 2;
+
+// Letter Spacing
+$ph-tracking-tighter: -0.05em;
+$ph-tracking-tight: -0.025em;
+$ph-tracking-normal: 0;
+$ph-tracking-wide: 0.025em;
+$ph-tracking-wider: 0.05em;
+$ph-tracking-widest: 0.1em;
+
+// ─────────────────────────────────────────────────────────────────
+// SPACING
+// ─────────────────────────────────────────────────────────────────
+
+$ph-spacing-0: 0;
+$ph-spacing-1: 0.25rem;   // 4px
+$ph-spacing-2: 0.5rem;    // 8px
+$ph-spacing-3: 0.75rem;   // 12px
+$ph-spacing-4: 1rem;      // 16px
+$ph-spacing-5: 1.25rem;   // 20px
+$ph-spacing-6: 1.5rem;    // 24px
+$ph-spacing-8: 2rem;      // 32px
+$ph-spacing-10: 2.5rem;   // 40px
+$ph-spacing-12: 3rem;     // 48px
+$ph-spacing-16: 4rem;     // 64px
+$ph-spacing-20: 5rem;     // 80px
+$ph-spacing-24: 6rem;     // 96px
+
+// ─────────────────────────────────────────────────────────────────
+// BORDER RADIUS
+// ─────────────────────────────────────────────────────────────────
+
+$ph-radius-none: 0;
+$ph-radius-sm: 0.125rem;  // 2px
+$ph-radius-default: 0.25rem; // 4px
+$ph-radius-md: 0.375rem;  // 6px
+$ph-radius-lg: 0.5rem;    // 8px
+$ph-radius-xl: 0.75rem;   // 12px
+$ph-radius-2xl: 1rem;     // 16px
+$ph-radius-3xl: 1.5rem;   // 24px
+$ph-radius-full: 9999px;
+
+// ─────────────────────────────────────────────────────────────────
+// GRADIENTS
+// ─────────────────────────────────────────────────────────────────
+
+$ph-gradient-brand: linear-gradient(135deg, $ph-violet 0%, $ph-blue 35%, $ph-cyan 65%, $ph-green 100%);
+$ph-gradient-hub: linear-gradient(135deg, $ph-blue 0%, $ph-blue-dark 100%);
+$ph-gradient-dark: linear-gradient(145deg, rgba($ph-slate-800, 0.6) 0%, rgba($ph-slate-900, 0.8) 100%);
+$ph-gradient-glow: radial-gradient(ellipse at center, rgba($ph-blue, 0.15) 0%, transparent 70%);
+$ph-gradient-violet: linear-gradient(135deg, $ph-violet 0%, $ph-violet-dark 100%);
+$ph-gradient-cyan: linear-gradient(135deg, $ph-cyan 0%, $ph-cyan-dark 100%);
+$ph-gradient-success: linear-gradient(135deg, $ph-green 0%, $ph-green-dark 100%);
+
+// Glass gradients
+$ph-gradient-glass: linear-gradient(145deg, rgba($ph-slate-800, 0.5) 0%, rgba($ph-slate-900, 0.7) 100%);
+$ph-gradient-glass-hover: linear-gradient(145deg, rgba($ph-slate-800, 0.6) 0%, rgba($ph-slate-900, 0.8) 100%);
+
+// ─────────────────────────────────────────────────────────────────
+// SHADOWS
+// ─────────────────────────────────────────────────────────────────
+
+$ph-shadow-sm: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
+$ph-shadow-default: 0 1px 3px 0 rgba(0, 0, 0, 0.1), 0 1px 2px -1px rgba(0, 0, 0, 0.1);
+$ph-shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -2px rgba(0, 0, 0, 0.1);
+$ph-shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -4px rgba(0, 0, 0, 0.1);
+$ph-shadow-xl: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 8px 10px -6px rgba(0, 0, 0, 0.1);
+$ph-shadow-2xl: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
+
+// Glow shadows
+$ph-shadow-glow: 0 0 20px rgba($ph-blue, 0.3);
+$ph-shadow-glow-brand: 0 0 30px rgba($ph-blue, 0.2), 0 0 60px rgba($ph-violet, 0.1);
+$ph-shadow-glow-violet: 0 0 20px rgba($ph-violet, 0.4);
+$ph-shadow-glow-cyan: 0 0 20px rgba($ph-cyan, 0.4);
+$ph-shadow-glow-success: 0 0 20px rgba($ph-green, 0.4);
+
+// Neon shadow
+$ph-shadow-neon: 0 0 10px rgba($ph-blue, 0.5);
+
+// Card shadows
+$ph-shadow-card: 0 4px 30px rgba(0, 0, 0, 0.1), inset 0 1px 0 rgba(255, 255, 255, 0.05);
+$ph-shadow-card-hover: 0 20px 60px -15px rgba($ph-blue, 0.2), 0 0 0 1px rgba($ph-blue, 0.1);
+
+// ─────────────────────────────────────────────────────────────────
+// GLASS EFFECTS
+// ─────────────────────────────────────────────────────────────────
+
+$ph-glass-bg: rgba($ph-slate-900, 0.6);
+$ph-glass-border: rgba($ph-slate-400, 0.1);
+$ph-glass-blur: 20px;
+
+// ─────────────────────────────────────────────────────────────────
+// TRANSITIONS
+// ─────────────────────────────────────────────────────────────────
+
+$ph-transition-fast: 150ms;
+$ph-transition-default: 200ms;
+$ph-transition-slow: 300ms;
+$ph-transition-slower: 500ms;
+
+$ph-ease-default: cubic-bezier(0.4, 0, 0.2, 1);
+$ph-ease-in: cubic-bezier(0.4, 0, 1, 1);
+$ph-ease-out: cubic-bezier(0, 0, 0.2, 1);
+$ph-ease-in-out: cubic-bezier(0.4, 0, 0.2, 1);
+$ph-ease-bounce: cubic-bezier(0.2, 0.8, 0.2, 1);
+
+// ─────────────────────────────────────────────────────────────────
+// Z-INDEX
+// ─────────────────────────────────────────────────────────────────
+
+$ph-z-dropdown: 1000;
+$ph-z-sticky: 1020;
+$ph-z-fixed: 1030;
+$ph-z-modal-backdrop: 1040;
+$ph-z-modal: 1050;
+$ph-z-popover: 1060;
+$ph-z-tooltip: 1070;
+$ph-z-toast: 1080;
+
+// ─────────────────────────────────────────────────────────────────
+// CSS CUSTOM PROPERTIES (for runtime theming)
+// ─────────────────────────────────────────────────────────────────
+
+:root {
+  // Brand colors
+  --ph-violet: #{$ph-violet};
+  --ph-blue: #{$ph-blue};
+  --ph-cyan: #{$ph-cyan};
+  --ph-green: #{$ph-green};
+  --ph-pink: #{$ph-pink};
+  --ph-orange: #{$ph-orange};
+
+  // Semantic colors
+  --ph-success: #{$ph-success};
+  --ph-warning: #{$ph-warning};
+  --ph-danger: #{$ph-danger};
+  --ph-info: #{$ph-info};
+
+  // Gradients
+  --ph-gradient-brand: #{$ph-gradient-brand};
+  --ph-gradient-hub: #{$ph-gradient-hub};
+  --ph-gradient-dark: #{$ph-gradient-dark};
+  --ph-gradient-glow: #{$ph-gradient-glow};
+
+  // Glass effects
+  --ph-glass-bg: #{$ph-glass-bg};
+  --ph-glass-border: #{$ph-glass-border};
+
+  // Shadows
+  --ph-shadow-glow: #{$ph-shadow-glow};
+  --ph-shadow-glow-brand: #{$ph-shadow-glow-brand};
+  --ph-shadow-neon: #{$ph-shadow-neon};
+
+  // Typography
+  --ph-font-primary: #{$ph-font-primary};
+  --ph-font-display: #{$ph-font-display};
+  --ph-font-body: #{$ph-font-body};
+  --ph-font-mono: #{$ph-font-mono};
+}

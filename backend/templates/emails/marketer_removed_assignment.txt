@@ -1,0 +1,10 @@
+Supervisor Reassigned - PostHub
+
+Hi {{ marketer_name }},
+
+{{ supervisor_name }} has been reassigned to another marketer.
+
+You will no longer manage content for this supervisor. If you have any questions, please contact your manager.
+
+--
+PostHub

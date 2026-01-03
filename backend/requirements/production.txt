@@ -1,0 +1,34 @@
+# =============================================================================
+# PostHub Backend - Production Requirements
+# Optimized for production deployment
+# =============================================================================
+
+# Include base requirements
+-r base.txt
+
+# Production Server
+gunicorn>=21.0,<22.0
+uvicorn[standard]>=0.27,<0.28
+
+# Security
+django-secure-mail>=1.3,<2.0
+
+# Monitoring & Error Tracking
+sentry-sdk>=1.39,<2.0
+django-prometheus>=2.3,<3.0
+
+# Health Checks
+django-health-check>=3.17,<4.0
+
+# Caching
+django-redis>=5.4,<6.0
+
+# Storage (for cloud deployments)
+boto3>=1.34,<2.0
+django-storages>=1.14,<2.0
+
+# Performance
+django-silk>=5.1,<6.0
+
+# Logging (JSON format for production)
+python-json-logger>=2.0,<3.0

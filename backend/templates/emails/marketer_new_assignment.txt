@@ -1,0 +1,15 @@
+New Supervisor Assigned - PostHub
+
+Hi {{ marketer_name }},
+
+A new supervisor has been assigned to you for content management.
+
+Supervisor Details:
+- Name: {{ supervisor_name }}
+- Email: {{ supervisor_email }}
+- Organization: {{ organization_name }}
+
+You can now manage content for this supervisor's company through your PostHub dashboard.
+
+--
+PostHub
